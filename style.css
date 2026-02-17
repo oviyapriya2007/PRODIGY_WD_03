@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.container {
+    text-align: center;
+    padding: 20px 30px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(255, 182, 193, 0.4);
+    backdrop-filter: blur(16px);
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #ff4f8b;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#start-screen {
+    margin-bottom: 20px;
+}
+
+#start-screen h2 {
+    margin-bottom: 20px;
+    color: #ff4f8b;
+}
+
+#start-screen button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 16px;
+    background-color: #ff9fc3;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(255, 182, 193, 0.7);
+    transition: background-color 0.2s, transform 0.15s ease, box-shadow 0.2s;
+}
+
+#start-screen button:hover {
+    background-color: #ff8ab6;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(255, 182, 193, 0.9);
+}
+
+.hidden {
+    display: none;
+}
+
+#status {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #d63c74;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    margin: 0 auto 20px;
+    padding: 12px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 18px 40px rgba(255, 182, 193, 0.5);
+    backdrop-filter: blur(18px);
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background-color: rgba(255, 245, 250, 0.95);
+    border: 1px solid rgba(255, 200, 220, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(255, 182, 193, 0.45);
+    transition: background-color 0.2s, transform 0.15s ease, box-shadow 0.2s, color 0.2s;
+    color: #ff4f8b;
+}
+
+.cell:hover {
+    background-color: #ffe2f0;
+    transform: scale(1.04);
+    box-shadow: 0 8px 18px rgba(255, 182, 193, 0.65);
+}
+
+.cell.taken {
+    cursor: not-allowed;
+    animation: cell-pop 0.22s ease-out;
+}
+
+@keyframes cell-pop {
+    0% { transform: scale(0.5); }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+#reset, #back-to-menu {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #ff9fc3;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(255, 182, 193, 0.7);
+    transition: background-color 0.2s, transform 0.15s ease, box-shadow 0.2s;
+    margin: 0 5px;
+}
+
+#reset:hover, #back-to-menu:hover {
+    background-color: #ff8ab6;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(255, 182, 193, 0.9);
+}
+
+#back-to-menu {
+    background-color: #ff8ab6;
+}
+
+#win-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#win-popup.hidden {
+    display: none;
+}
+
+.popup-content {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(255, 182, 193, 0.5);
+}
+
+#close-popup {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #ff9fc3;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(255, 182, 193, 0.7);
+    transition: background-color 0.2s, transform 0.15s ease, box-shadow 0.2s;
+}
+
+#close-popup:hover {
+    background-color: #ff8ab6;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(255, 182, 193, 0.9);
+}
